@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} – RiseFromWithin{% endblock %}
+
+{% block content %}
+<article class="post-detail">
+    <h1 class="post-detail-title">{{ post.title }}</h1>
+    <div class="post-meta">
+        <span class="post-category">{{ post.category }}</span>
+        <span class="post-date">{{ post.created_at.strftime('%d/%m/%Y') }}</span>
+    </div>
+
+    {% if post.slug == "em-di-tuan-ngoc" %}
+    <audio controls style="width: 100%; margin: 20px 0;">
+        <source src="{{ url_for('static', filename='audio/Em-Di-TuanNam.wav') }}" type="audio/wav">
+        Trình duyệt của bạn không hỗ trợ phát âm thanh.
+    </audio>
+    {% endif %}
+
+    <div class="post-content">
+        {{ post.content|safe }}
+    </div>
+</article>
+{% endblock %}

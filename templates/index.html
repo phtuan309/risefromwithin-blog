@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}RiseFromWithin Blog{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Bài viết mới nhất</h1>
+
+{% if posts %}
+    <div class="post-list">
+        {% for post in posts %}
+            <article class="post-item">
+                <a href="{{ url_for('post_detail', slug=post.slug) }}" class="post-title">
+                    {{ post.title }}
+                </a>
+                <div class="post-meta">
+                    <span class="post-category">{{ post.category }}</span>
+                    <span class="post-date">{{ post.created_at.strftime('%d/%m/%Y') }}</span>
+                </div>
+                {% if post.summary %}
+                    <p class="post-summary">{{ post.summary }}</p>
+                {% endif %}
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>Chưa có bài viết nào. Sau này mình sẽ thêm trang admin để đăng bài.</p>
+{% endif %}
+{% endblock %}
